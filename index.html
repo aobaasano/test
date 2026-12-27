@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1a12" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b1a12'/><rect x='8' y='10' width='16' height='14' fill='%23c43c2c'/><rect x='12' y='6' width='8' height='6' fill='%23d7b07a'/></svg>" />
+  <title>丛林突击</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="480" height="272"></canvas>
+
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-row"><span>生命</span><b id="hud-lives">3</b></div>
+        <div class="hud-row"><span>体力</span><b id="hud-hp">♥♥♥</b></div>
+        <div class="hud-row"><span>武器</span><b id="hud-weapon">步枪</b></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-row"><span>分数</span><b id="hud-score">0</b></div>
+        <button id="btn-pause" type="button" aria-label="暂停">暂停</button>
+        <button id="btn-mute" type="button" aria-label="音效开关">音效开</button>
+      </div>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div id="stick-zone" aria-hidden="true">
+        <div id="stick-base">
+          <div id="stick-knob"></div>
+        </div>
+      </div>
+      <div id="action-pad">
+        <button id="btn-jump" type="button">跳</button>
+        <button id="btn-fire" type="button">射</button>
+      </div>
+    </div>
+
+    <div id="overlay" class="screen">
+      <div class="panel">
+        <p class="kicker">横版射击</p>
+        <h1>丛林突击</h1>
+        <p class="lead">穿越丛林防线，击破敌方机甲。<br>支持手机触控与电脑键盘。</p>
+        <p class="lead short-lead">穿越丛林，击破机甲。</p>
+        <p class="best">最高分 <span id="best-score">0</span></p>
+        <button id="btn-start" type="button" class="primary">开始作战</button>
+        <ul class="help">
+          <li>手机：左侧摇杆移动瞄准，右侧跳跃和射击</li>
+          <li>电脑：方向键移动，Z 跳跃，X 射击</li>
+          <li>下蹲可躲子弹，平台上按下加跳可下落</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="screen hidden">
+      <div class="panel">
+        <h2>暂停</h2>
+        <button id="btn-resume" type="button" class="primary">继续</button>
+        <button id="btn-restart" type="button">重新开始</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="screen hidden">
+      <div class="panel">
+        <h2 id="end-title">作战结束</h2>
+        <p id="end-text" class="lead"></p>
+        <p class="best">本局分数 <span id="end-score">0</span></p>
+        <button id="btn-again" type="button" class="primary">再来一局</button>
+      </div>
+    </div>
+
+    <div id="rotate-hint" class="hidden">
+      <p>横屏游玩更舒适</p>
+      <button id="btn-rotate-ok" type="button">知道了</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
